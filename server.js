@@ -12,7 +12,7 @@ if (!process.env.DATABASE_URL) {
   console.error('ERROR: DATABASE_URL environment variable is required');
   process.exit(1);
 }
-const isLocalDatabase = new URL(process.env.DATABASE_URL).hostname === 'localhost';`.
+const isLocalDatabase = new URL(process.env.DATABASE_URL).hostname === 'localhost';
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
   ssl: isLocalDatabase ? false : { rejectUnauthorized: true },
